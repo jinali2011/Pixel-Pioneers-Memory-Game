@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="style.css" />
+<script src="script.js"></script>
+<style>
+  #grid {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    gap: 10px;
+  }
+  button {
+    height: 100px;
+    font-size: 40px;
+    transition: transform 0.2s;
+  }
+  button.turn {
+    transform: rotateY(90deg);
+  }
+</style>
+
+<div id="grid"></div>
+
+<script>
+  const cards = ["🐶", "🐱", "🦊", "🐸", "🦁", "🐼", "🐨", "🐯"];
+  const deck = [...cards, ...cards]; // double
+  deck.sort(() => Math.random() - 0.5); // quick shuffle
+
+  for (const picture of deck) {
+    const button = document.createElement("button");
+    button.textContent = "❓";
+
+    button.onclick = () => {
+      button.classList.add("turn"); // turn halfway
+      setTimeout(() => {
+        button.textContent = button.textContent === "❓" ? picture : "❓";
+        button.classList.remove("turn"); // turn back
+      }, 200);
+    };
+
+    document.querySelector("#grid").append(button);
+  }
+</script>
