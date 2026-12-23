@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Flip Card</title>
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
   </head>
   <body>
     <main>
       <h1>Click the card to flip it</h1>
-
-      <button class="card" id="card" type="button" aria-label="Flip the card">
-        <span class="card-inner">
-          <span class="card-side card-front">?</span>
-          <span class="card-side card-back">🐸</span>
-        </span>
-      </button>
+      <p>Time: <span id="timer">00:00</span></p>
+      <p class="counter-text">
+        You opened the card
+        <span id="display-counter">0</span>
+        times
+      </p>
+      <div id="grid"></div>
     </main>
+    <script src="script.js"></script>
   </body>
 </html>
